@@ -1,52 +1,73 @@
-<!-- ПАЛИТРА БЛОКОВ -->
-<div class="groups-container">
-  <div class="block-group" *ngFor="let group of componentGroups">
-    
-    <button 
-      tuiButton 
-      appearance="secondary" 
-      size="m" 
-      class="group-header-btn" 
-      (click)="toggleGroup(group)">
-      
-      <span class="group-title">{{ group.name }}</span>
-      <tui-svg src="tuiIconChevronDown" class="group-icon" [class.open]="group.isOpen"></tui-svg>
-    </button>
+<div class="output-container" [class.fullscreen]="isFullscreen">
 
-    <div class="group-content" *ngIf="group.isOpen">
-      <button *ngFor="let item of group.items" 
-              (click)="addComponent(item)"
-              appearance="primary"
-              tuiButton
-              type="button"
-              class="block-btn">
-        {{ item.name }}
-      </button>
+  <div class="workspace">
+
+    <!-- СЛОЙ С КНОПКАМИ: 4 кнопки -->
+    <div class="actions-layer">
+
+      <div class="action-group">
+        <button
+          class="action-btn"
+          type="button"
+          (click)="openPreview()"
+          title="Предпросмотр письма"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M12 5C7 5 2.73 8.11 1 12c1.73 3.89 6 7 11 7s9.27-3.11 11-7c-1.73-3.89-6-7-11-7zm0 12a5 5 0 110-10 5 5 0 010 10zm0-8a3 3 0 100 6 3 3 0 000-6z"/>
+          </svg>
+        </button>
+
+        <button
+          class="action-btn"
+          type="button"
+          (click)="copyCode()"
+          title="Копировать"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+          </svg>
+        </button>
+
+        <button
+          class="action-btn"
+          type="button"
+          [class.action-btn--active]="mode === 'editor'"
+          (click)="toggleEditMode()"
+          [attr.title]="mode === 'editor' ? 'Просмотр кода' : 'Редактировать'"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+          </svg>
+        </button>
+
+        <button
+          class="action-btn"
+          type="button"
+          (click)="toggleFullscreen()"
+          [attr.title]="isFullscreen ? 'Свернуть' : 'Развернуть'"
+        >
+          <svg *ngIf="!isFullscreen" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+          </svg>
+          <svg *ngIf="isFullscreen" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/>
+          </svg>
+        </button>
+      </div>
+
     </div>
-    
+
+    <!-- КОД / РЕДАКТОР -->
+    <div class="code-container" *ngIf="mode === 'preview'">
+      <div class="code-scroll-area">
+        <pre [innerHTML]="highlightedCode"></pre>
+      </div>
+    </div>
+
+    <div class="editor-mode" *ngIf="mode === 'editor'">
+      <div id="cm-editor-container"></div>
+    </div>
+
   </div>
-</div> 
 
-<tui-tiles
-           class="tiles"
-           [debounce]="200"
-           [(order)]="order"
-           (orderChange)=onDrag($event)>
-  <tui-tile
-            *ngFor="let block of blocks; let index = index"
-            class="tile"
-            [height]="block.height"
-            [style.order]="order.get(index)"
-            [width]=3>
-    <div class="content">
-      {{block.name}}
-      <ng-container *ngComponentOutlet="block.component; ndcDynamicInputs: block.inputs;
-      ndcDynamicOutputs: block.outputs" />
-      <tui-svg src="tuiIconDragLarge"
-               tuiTileHandle
-               class="handle"></tui-svg>
-      <tui-svg class="delete" src="tuiIconX" (click)=removeComponent(index)></tui-svg>
-    </div>
-
-  </tui-tile>
-</tui-tiles>
+</div>
