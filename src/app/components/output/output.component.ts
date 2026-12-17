@@ -1,4 +1,5 @@
 import { Component, Input, SimpleChanges, OnDestroy } from '@angular/core';
+import { MatIconModule } from '@angular/material/icon';
 import { ClipboardModule } from '@angular/cdk/clipboard';
 import { TuiButtonModule } from '@taiga-ui/core';
 import { CommonModule } from '@angular/common';
@@ -12,7 +13,7 @@ import hljs from 'highlight.js';
 @Component({
   selector: 'app-output',
   standalone: true,
-  imports: [ClipboardModule, TuiButtonModule, CommonModule, FormsModule],
+  imports: [ClipboardModule, TuiButtonModule, CommonModule, FormsModule, MatIconModule],
   templateUrl: './output.component.html',
   styleUrl: './output.component.scss'
 })
