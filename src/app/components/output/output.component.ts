@@ -363,6 +363,14 @@ export class OutputComponent implements OnDestroy {
     navigator.clipboard.writeText(this.formattedCode).catch(console.error);
   }
 
+  openPreview(): void {
+    const newWindow = window.open('', '_blank');
+    if (newWindow) {
+      newWindow.document.write(this.formattedCode);
+      newWindow.document.close();
+    }
+  }
+
   ngOnDestroy(): void {
     document.body.style.overflow = '';
     if (this.editorView) {
