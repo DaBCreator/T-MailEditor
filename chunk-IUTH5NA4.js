@@ -834,7 +834,7 @@ https://github.com/highlightjs/highlight.js/issues/2277`),J=A,k=M),G===void 0&&(
         }
         img { max-width: 100%; height: auto; border: 0; }
         a { color: ${i?"#428bf9":"#336fee"}; }
-        .bodyTable { max-width: 600px; margin: 0 auto; }
+        table.bodyTable { max-width: 600px; margin: 0 auto; }
       </style>
       ${this.formattedCode}
     `}constructor(i){this.sanitizer=i,this.code="",this.formattedCode="",this.highlightedCode="",this.isEditMode=!1,this.editorView=null,this.isFullscreen=!1,this.isPreviewOpen=!1,this.prefix=`
