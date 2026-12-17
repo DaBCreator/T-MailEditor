@@ -1,45 +1,61 @@
-<div id="output-container" class="output-container">
-  <div class="toolbar">
-    <button tuiButton appearance="secondary" size="m" (click)="toggleEditMode()">
-      {{ isEditMode ? 'Посмотреть' : 'Редактировать' }}
-    </button>
-  </div>
+<div class="output-container" [class.fullscreen]="isFullscreen">
 
-  <!-- РЕЖИМ ПРОСМОТРА -->
-  <div *ngIf="!isEditMode" class="preview-mode">
-    <div class="code-container">
-      <!-- Блок с кнопками -->
-      <div class="action-buttons">
-        <!-- Предпросмотр -->
-        <button class="action-btn"
-                tuiIconButton 
-                appearance="secondary" 
-                size="m" 
-                icon="tuiIconEye" 
-                type="button"
-                (click)="openPreview()">
-        </button>
+  <div class="workspace">
 
-        <!-- Копирование -->
-        <button class="action-btn"
-                [cdkCopyToClipboard]="formattedCode" 
-                appearance="secondary" 
-                tuiIconButton 
-                size="m"
-                icon="tuiIconCopyLarge" 
-                type="button">
-        </button>
-      </div>
+    <!-- ВЕРХНЯЯ ГРУППА: Просмотр + Копировать -->
+    <div class="action-group action-group--top">
+      <button
+        class="action-btn"
+        type="button"
+        [class.action-btn--active]="mode === 'preview'"
+        (click)="setMode('preview')"
+        title="Просмотр"
+      >
+        <mat-icon>visibility</mat-icon>
+      </button>
 
-      <!-- Скроллируемая область -->
+      <button
+        class="action-btn"
+        type="button"
+        (click)="copyCode()"
+        title="Копировать"
+      >
+        <mat-icon>content_copy</mat-icon>
+      </button>
+    </div>
+
+    <!-- НИЖНЯЯ ГРУППА: Редактировать + Развернуть -->
+    <div class="action-group action-group--bottom">
+      <button
+        class="action-btn"
+        type="button"
+        [class.action-btn--active]="mode === 'editor'"
+        (click)="setMode('editor')"
+        title="Редактировать"
+      >
+        <mat-icon>edit</mat-icon>
+      </button>
+
+      <button
+        class="action-btn"
+        type="button"
+        (click)="toggleFullscreen()"
+        [attr.title]="isFullscreen ? 'Свернуть' : 'Развернуть'"
+      >
+        <mat-icon>{{ isFullscreen ? 'fullscreen_exit' : 'fullscreen' }}</mat-icon>
+      </button>
+    </div>
+
+    <!-- Поле -->
+    <div class="code-container" *ngIf="mode === 'preview'">
       <div class="code-scroll-area">
-        <pre><code class="hljs" [innerHTML]="highlightedCode"></code></pre>
+        <pre>{{ code }}</pre>
       </div>
     </div>
-  </div>
 
-  <!-- РЕЖИМ РЕДАКТИРОВАНИЯ -->
-  <div *ngIf="isEditMode" class="editor-mode">
-    <div id="cm-editor-container"></div>
+    <div class="editor-mode" *ngIf="mode === 'editor'">
+      <div id="cm-editor-container"></div>
+    </div>
+
   </div>
 </div>
