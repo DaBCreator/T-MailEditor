@@ -1,14 +1,115 @@
+/* --- ТЕМЫ --- */
+:host {
+  --tb-bg: #ffffff;
+  --tb-surface: #f7f7f7;
+  --tb-surface-alt: #fafafa;
+  --tb-border: #e2e8f0;
+  --tb-text: #333333;
+  --tb-text-muted: #7a7a7a;
+  --tb-accent: #ffdd2d;
+  --tb-accent-hover: #ffcd33;
+  --tb-accent-active: #fab619;
+  --tb-btn-bg: #ffffff;
+  --tb-btn-border: #e0e0e0;
+  --tb-btn-icon: #333333;
+  --tb-radius-sm: 6px;
+  --tb-font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --tb-font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+}
+
+:host-context([data-theme="dark"]),
+:host([data-theme="dark"]) {
+  --tb-bg: #1a1a1a;
+  --tb-surface: #2a2a2a;
+  --tb-surface-alt: #222222;
+  --tb-border: #3a3a3a;
+  --tb-text: #ffffff;
+  --tb-text-muted: #a0a0a0;
+  --tb-btn-bg: #2a2a2a;
+  --tb-btn-border: #404040;
+  --tb-btn-icon: #ffffff;
+}
+
 /* --- ОБЩИЕ СТИЛИ --- */
 .output-container {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-top: 32px;
+  margin-top: 0;
+  min-height: 100vh;
+  box-sizing: border-box;
+  color: var(--tb-text);
+  font-family: var(--tb-font-ui);
 }
 
-.toolbar {
+/* --- РАБОЧАЯ ОБЛАСТЬ (центрирование + позиционирование кнопок) --- */
+.workspace {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: auto 0;
   display: flex;
-  justify-content: flex-end;
+  flex-direction: column;
+}
+
+/* --- ГРУППЫ КНОПОК --- */
+.action-group {
+  position: absolute;
+  right: 12px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.action-group--top {
+  top: 12px;
+}
+
+.action-group--bottom {
+  top: calc(12px + 44px * 2 + 6px + 16px);
+}
+
+/* --- КНОПКИ --- */
+.action-btn {
+  opacity: 0.8;
+  transition: opacity 0.2s, background-color 0.2s, border-color 0.2s;
+  width: 44px !important;
+  height: 44px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-color: var(--tb-btn-bg) !important;
+  border: 1px solid var(--tb-btn-border) !important;
+  border-radius: var(--tb-radius-sm) !important;
+  color: var(--tb-btn-icon) !important;
+
+  &:hover {
+    opacity: 1;
+    border-color: var(--tb-accent) !important;
+    background-color: var(--tb-surface) !important;
+  }
+
+  &:active {
+    background-color: var(--tb-accent) !important;
+    border-color: var(--tb-accent-active) !important;
+    color: #333333 !important;
+  }
+}
+
+.action-btn--active {
+  background-color: var(--tb-accent) !important;
+  border-color: var(--tb-accent-active) !important;
+  color: #333333 !important;
+  opacity: 1 !important;
+}
+
+.action-btn ::ng-deep svg {
+  width: 20px !important;
+  height: 20px !important;
+  fill: currentColor !important;
+  stroke: currentColor !important;
 }
 
 /* --- РЕЖИМ ПРОСМОТРА --- */
@@ -20,66 +121,32 @@
 .code-container {
   position: relative;
   width: 100%;
-  height: 750px; /* Фиксированная высота */
+  height: 750px;
   resize: vertical;
-  border: 1px solid #e2e8f0;
-  border-radius: 6px;
-  background-color: #fafafa;
+  border: 1px solid var(--tb-border);
+  border-radius: var(--tb-radius-sm);
+  background-color: var(--tb-surface-alt);
   overflow: auto;
-  
   display: flex;
   flex-direction: column;
 }
 
-/* Скроллируемая область с кодом */
 .code-scroll-area {
   flex: 1;
   width: 100%;
-  overflow: auto;           
+  overflow: auto;
   position: relative;
 }
 
-/* Блок с кнопками (Предпросмотр и Копировать) */
-.action-buttons {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 10;
-  display: flex;
-  gap: 6px; /* Отступ между кнопками */
-}
-
-/* Общие стили для обеих кнопок */
-.action-btn {
-  opacity: 0.7;
-  transition: opacity 0.2s;
-  width: 44px !important;
-  height: 44px !important; 
-  padding: 0 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  
-  &:hover {
-    opacity: 1;
-  }
-}
-
-/* Принудительно уменьшаем иконку внутри */
-.action-btn ::ng-deep svg {
-  width: 20px !important;
-  height: 20px !important;
-}
-
-/* Стили самого кода */
 .preview-mode pre {
   margin: 0;
   padding: 16px;
-  padding-top: 48px; /* Отступ под кнопки */
+  padding-top: 48px;
   min-height: 100%;
   white-space: pre-wrap;
   word-break: break-all;
-  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-family: var(--tb-font-mono);
+  color: var(--tb-text);
 }
 
 /* --- РЕЖИМ РЕДАКТИРОВАНИЯ --- */
@@ -88,18 +155,63 @@
   height: 750px;
   resize: vertical;
   overflow: auto;
-  border: 1px solid #444;
-  border-radius: 4px;
+  border: 1px solid var(--tb-border);
+  border-radius: var(--tb-radius-sm);
+  background-color: var(--tb-surface-alt);
 }
 
 #cm-editor-container {
   height: 100%;
 }
 
-::ng-deep .cm-editor {
+:host ::ng-deep .cm-editor {
   height: 100% !important;
+  background-color: var(--tb-surface-alt) !important;
+  color: var(--tb-text) !important;
 }
 
-::ng-deep .cm-scroller {
+:host ::ng-deep .cm-scroller {
   overflow: auto !important;
+  font-family: var(--tb-font-mono) !important;
+}
+
+/* --- ПОЛНОЭКРАННЫЙ РЕЖИМ --- */
+.output-container.fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: var(--tb-bg);
+  padding: 16px;
+  min-height: unset;
+}
+
+.output-container.fullscreen .workspace {
+  flex: 1;
+  max-width: none;
+  margin: 0;
+  min-height: 0;
+}
+
+.output-container.fullscreen .code-container,
+.output-container.fullscreen .editor-mode {
+  height: 100%;
+  flex: 1;
+  min-height: 0;
+}
+
+/* --- МОБИЛКИ --- */
+@media (max-width: 600px) {
+  .action-group {
+    flex-direction: row;
+  }
+  .action-group--top {
+    top: auto;
+    bottom: 12px;
+    right: 12px;
+  }
+  .action-group--bottom {
+    top: auto;
+    bottom: 12px;
+    right: calc(12px + 44px * 2 + 6px + 16px);
+  }
 }
