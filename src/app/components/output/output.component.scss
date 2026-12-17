@@ -48,8 +48,8 @@
 /* --- СЛОЙ С КНОПКАМИ --- */
 .actions-layer {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: 16px;
+  right: 24px;         /* отодвинуто от полосы прокрутки */
   z-index: 10;
   display: flex;
   flex-direction: column;
@@ -92,7 +92,7 @@
   margin: 0;
   padding: 16px;
   padding-top: 48px;
-  padding-right: 64px;
+  padding-right: 80px;  /* место под кнопки, чтобы текст не заезжал */
   min-height: 100%;
   white-space: pre-wrap;
   word-break: break-all;
