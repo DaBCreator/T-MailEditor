@@ -35,6 +35,8 @@
   flex-direction: column;
   gap: 8px;
   margin-top: 24px;
+  /* Свободное пространство снизу, чтобы поле можно было проскроллить к центру */
+  padding-bottom: 50vh;
   box-sizing: border-box;
   color: var(--tb-text);
   font-family: var(--tb-font-ui);
@@ -175,6 +177,7 @@
   z-index: 1000;
   background-color: var(--tb-bg);
   padding: 16px;
+  padding-bottom: 16px;
   margin-top: 0;
   overflow: auto;
 }
