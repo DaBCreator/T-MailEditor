@@ -32,8 +32,9 @@ export class OutputComponent implements OnDestroy {
   }
 
   /**
-   * Документ для iframe: обёртка с центрированием и ограничением ширины,
-   * чтобы письмо выглядело как в почте.
+   * Документ для iframe: центрирование, ограничение ширины 600px,
+   * отступы и фон под тему. Внешние стили и картинки грузятся,
+   * т.к. sandbox убран.
    */
   get previewDoc(): string {
     const isDark = document.body.classList.contains('dark-theme');
@@ -53,7 +54,7 @@ export class OutputComponent implements OnDestroy {
         }
         img { max-width: 100%; height: auto; border: 0; }
         a { color: ${isDark ? '#428bf9' : '#336fee'}; }
-        .bodyTable { max-width: 600px; margin: 0 auto; }
+        table.bodyTable { max-width: 600px; margin: 0 auto; }
       </style>
       ${this.formattedCode}
     `;
