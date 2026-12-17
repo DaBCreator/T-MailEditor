@@ -2,10 +2,21 @@
 
   <div class="workspace">
 
-    <!-- СЛОЙ С КНОПКАМИ: 3 кнопки -->
+    <!-- СЛОЙ С КНОПКАМИ -->
     <div class="actions-layer">
 
       <div class="action-group">
+        <button
+          class="action-btn"
+          type="button"
+          (click)="togglePreview()"
+          title="Предпросмотр письма"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M12 5C7 5 2.73 8.11 1 12c1.73 3.89 6 7 11 7s9.27-3.11 11-7c-1.73-3.89-6-7-11-7zm0 12a5 5 0 110-10 5 5 0 010 10zm0-8a3 3 0 100 6 3 3 0 000-6z"/>
+          </svg>
+        </button>
+
         <button
           class="action-btn"
           type="button"
@@ -57,16 +68,37 @@
       <div id="cm-editor-container"></div>
     </div>
 
-    <!-- ЖИВОЙ ПРЕДПРОСМОТР ПИСЬМА -->
-    <div class="live-preview">
-      <div class="live-preview__label">Предпросмотр письма</div>
+  </div>
+
+  <!-- ВЫДВИЖНАЯ ШТОРКА ПРЕДПРОСМОТРА -->
+  <div class="preview-drawer" [class.preview-drawer--open]="isPreviewOpen">
+    <div class="preview-drawer__header">
+      <div class="preview-drawer__title">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+          <path d="M12 5C7 5 2.73 8.11 1 12c1.73 3.89 6 7 11 7s9.27-3.11 11-7c-1.73-3.89-6-7-11-7zm0 12a5 5 0 110-10 5 5 0 010 10zm0-8a3 3 0 100 6 3 3 0 000-6z"/>
+        </svg>
+        <span>Предпросмотр письма</span>
+      </div>
+
+      <button
+        class="preview-drawer__close"
+        type="button"
+        (click)="togglePreview()"
+        aria-label="Закрыть предпросмотр"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+          <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="preview-drawer__body">
       <iframe
-        class="live-preview__frame"
+        class="preview-drawer__frame"
         [srcdoc]="previewDoc"
-        sandbox="allow-same-origin allow-scripts allow-popups"
         title="Предпросмотр письма"
       ></iframe>
     </div>
-
   </div>
+
 </div>
