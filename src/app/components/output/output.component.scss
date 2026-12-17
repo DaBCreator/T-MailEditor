@@ -36,7 +36,6 @@
   flex-direction: column;
   gap: 8px;
   margin-top: 24px;
-  min-height: 100vh;
   box-sizing: border-box;
   color: var(--tb-text);
   font-family: var(--tb-font-ui);
@@ -86,6 +85,7 @@
   border: 1px solid var(--tb-btn-border) !important;
   border-radius: var(--tb-radius-sm) !important;
   color: var(--tb-btn-icon) !important;
+  cursor: pointer;
 
   &:hover {
     opacity: 1;
@@ -114,11 +114,11 @@
   stroke: currentColor !important;
 }
 
-/* --- РЕЖИМ ПРОСМОТРА --- */
+/* --- РЕЖИМ ПРОСМОТРА КОДА --- */
 .code-container {
   position: relative;
   width: 100%;
-  height: 750px;
+  height: 500px;
   resize: vertical;
   border: 1px solid var(--tb-border);
   border-radius: var(--tb-radius-sm);
@@ -139,6 +139,7 @@
   margin: 0;
   padding: 16px;
   padding-top: 48px;
+  padding-right: 64px;
   min-height: 100%;
   white-space: pre-wrap;
   word-break: break-all;
@@ -149,7 +150,7 @@
 /* --- РЕЖИМ РЕДАКТИРОВАНИЯ --- */
 .editor-mode {
   width: 100%;
-  height: 750px;
+  height: 500px;
   resize: vertical;
   overflow: auto;
   border: 1px solid var(--tb-border);
@@ -161,8 +162,6 @@
   height: 100%;
 }
 
-/* CodeMirror: пусть фон и цвет задаёт тема githubDark,
-   а мы только растягиваем на высоту */
 :host ::ng-deep .cm-editor {
   height: 100% !important;
 }
@@ -170,43 +169,6 @@
 :host ::ng-deep .cm-scroller {
   overflow: auto !important;
   font-family: var(--tb-font-mono) !important;
-}
-
-/* --- ПОЛНОЭКРАННЫЙ РЕЖИМ --- */
-.output-container.fullscreen {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  background-color: var(--tb-bg);
-  padding: 16px;
-  min-height: unset;
-}
-
-.output-container.fullscreen .workspace {
-  flex: 1;
-  max-width: none;
-  margin: 0;
-  min-height: 0;
-}
-
-.output-container.fullscreen .code-container,
-.output-container.fullscreen .editor-mode {
-  height: 100%;
-  flex: 1;
-  min-height: 0;
-}
-
-/* --- МОБИЛКИ --- */
-@media (max-width: 600px) {
-  .actions-layer {
-    flex-direction: row;
-    top: auto;
-    bottom: 12px;
-    right: 12px;
-  }
-  .actions-layer .action-group {
-    flex-direction: row;
-  }
 }
 
 /* --- ЖИВОЙ ПРЕДПРОСМОТР --- */
@@ -231,4 +193,44 @@
   border-radius: var(--tb-radius-sm);
   background: #ffffff;
   resize: vertical;
+}
+
+/* --- ПОЛНОЭКРАННЫЙ РЕЖИМ --- */
+.output-container.fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: var(--tb-bg);
+  padding: 16px;
+  margin-top: 0;
+  overflow: auto;
+}
+
+.output-container.fullscreen .workspace {
+  flex: 1;
+  max-width: none;
+  margin: 0;
+  min-height: 0;
+}
+
+.output-container.fullscreen .code-container,
+.output-container.fullscreen .editor-mode {
+  height: 50vh;
+  flex: none;
+}
+
+.output-container.fullscreen .live-preview__frame {
+  height: calc(50vh - 40px);
+}
+
+/* --- МОБИЛКИ --- */
+@media (max-width: 600px) {
+  .actions-layer {
+    top: auto;
+    bottom: 12px;
+    right: 12px;
+  }
+  .actions-layer .action-group {
+    flex-direction: row;
+  }
 }
