@@ -49,7 +49,7 @@
     <!-- Поле -->
     <div class="code-container" *ngIf="mode === 'preview'">
       <div class="code-scroll-area">
-        <pre>{{ code }}</pre>
+        <pre [innerHTML]="highlightedCode"></pre>
       </div>
     </div>
 
