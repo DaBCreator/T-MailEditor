@@ -2,23 +2,10 @@
 
   <div class="workspace">
 
-    <!-- СЛОЙ С КНОПКАМИ: не участвует в потоке -->
+    <!-- СЛОЙ С КНОПКАМИ: 3 кнопки -->
     <div class="actions-layer">
 
-      <!-- ВЕРХНЯЯ ГРУППА: Просмотр + Копировать -->
-      <div class="action-group action-group--top">
-        <button
-          class="action-btn"
-          type="button"
-          [class.action-btn--active]="mode === 'preview'"
-          (click)="setMode('preview')"
-          title="Просмотр"
-        >
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-            <path d="M12 5C7 5 2.73 8.11 1 12c1.73 3.89 6 7 11 7s9.27-3.11 11-7c-1.73-3.89-6-7-11-7zm0 12a5 5 0 110-10 5 5 0 010 10zm0-8a3 3 0 100 6 3 3 0 000-6z"/>
-          </svg>
-        </button>
-
+      <div class="action-group">
         <button
           class="action-btn"
           type="button"
@@ -29,16 +16,13 @@
             <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
           </svg>
         </button>
-      </div>
 
-      <!-- НИЖНЯЯ ГРУППА: Редактировать + Развернуть -->
-      <div class="action-group action-group--bottom">
         <button
           class="action-btn"
           type="button"
           [class.action-btn--active]="mode === 'editor'"
-          (click)="setMode('editor')"
-          title="Редактировать"
+          (click)="toggleEditMode()"
+          [attr.title]="mode === 'editor' ? 'Просмотр кода' : 'Редактировать'"
         >
           <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
             <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
@@ -62,7 +46,7 @@
 
     </div>
 
-    <!-- ПОЛЕ: единственный ребёнок в потоке -->
+    <!-- КОД / РЕДАКТОР -->
     <div class="code-container" *ngIf="mode === 'preview'">
       <div class="code-scroll-area">
         <pre [innerHTML]="highlightedCode"></pre>
@@ -71,6 +55,17 @@
 
     <div class="editor-mode" *ngIf="mode === 'editor'">
       <div id="cm-editor-container"></div>
+    </div>
+
+    <!-- ЖИВОЙ ПРЕДПРОСМОТР ПИСЬМА -->
+    <div class="live-preview">
+      <div class="live-preview__label">Предпросмотр письма</div>
+      <iframe
+        class="live-preview__frame"
+        [srcdoc]="formattedCode"
+        sandbox="allow-same-origin"
+        title="Предпросмотр письма"
+      ></iframe>
     </div>
 
   </div>
