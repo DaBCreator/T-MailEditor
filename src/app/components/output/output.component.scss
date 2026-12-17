@@ -42,18 +42,18 @@
   font-family: var(--tb-font-ui);
 }
 
-/* --- РАБОЧАЯ ОБЛАСТЬ (центрирование + позиционирование кнопок) --- */
+/* --- РАБОЧАЯ ОБЛАСТЬ --- */
 .workspace {
   position: relative;
   width: 100%;
   max-width: 1200px;
-  margin: auto 0;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
 }
 
-/* --- ГРУППЫ КНОПОК --- */
-.action-tile {
+/* --- СЛОЙ С КНОПКАМИ --- */
+.actions-layer {
   position: absolute;
   top: 12px;
   right: 12px;
@@ -61,20 +61,15 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+  pointer-events: none;
 }
 
-.action-group {
+.actions-layer .action-group {
+  position: static;
   display: flex;
   flex-direction: column;
   gap: 6px;
-}
-
-.action-group--top {
-  top: 12px;
-}
-
-.action-group--bottom {
-  top: calc(12px + 44px * 2 + 6px + 16px);
+  pointer-events: auto;
 }
 
 /* --- КНОПКИ --- */
@@ -120,11 +115,6 @@
 }
 
 /* --- РЕЖИМ ПРОСМОТРА --- */
-.preview-mode {
-  display: flex;
-  flex-direction: column;
-}
-
 .code-container {
   position: relative;
   width: 100%;
@@ -145,7 +135,7 @@
   position: relative;
 }
 
-.preview-mode pre {
+.code-scroll-area pre {
   margin: 0;
   padding: 16px;
   padding-top: 48px;
@@ -171,6 +161,8 @@
   height: 100%;
 }
 
+/* CodeMirror: пусть фон и цвет задаёт тема githubDark,
+   а мы только растягиваем на высоту */
 :host ::ng-deep .cm-editor {
   height: 100% !important;
 }
@@ -206,17 +198,13 @@
 
 /* --- МОБИЛКИ --- */
 @media (max-width: 600px) {
-  .action-group {
+  .actions-layer {
     flex-direction: row;
-  }
-  .action-group--top {
     top: auto;
     bottom: 12px;
     right: 12px;
   }
-  .action-group--bottom {
-    top: auto;
-    bottom: 12px;
-    right: calc(12px + 44px * 2 + 6px + 16px);
+  .actions-layer .action-group {
+    flex-direction: row;
   }
 }
