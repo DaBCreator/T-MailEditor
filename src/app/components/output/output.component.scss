@@ -9,9 +9,6 @@
   --tb-accent: #ffdd2d;
   --tb-accent-hover: #ffcd33;
   --tb-accent-active: #fab619;
-  --tb-btn-bg: #ffffff;
-  --tb-btn-border: #e0e0e0;
-  --tb-btn-icon: #333333;
   --tb-radius-sm: 6px;
   --tb-font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --tb-font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
@@ -24,9 +21,6 @@
   --tb-border: #30363d;
   --tb-text: #e6edf3;
   --tb-text-muted: #8b949e;
-  --tb-btn-bg: #2d333b;
-  --tb-btn-border: #444c56;
-  --tb-btn-icon: #c9d1d9;
 }
 
 /* --- ОБЩИЕ СТИЛИ --- */
@@ -71,47 +65,7 @@
   pointer-events: auto;
 }
 
-.action-btn {
-  opacity: 0.8;
-  transition: opacity 0.2s, background-color 0.2s, border-color 0.2s;
-  width: 44px !important;
-  height: 44px !important;
-  padding: 0 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  background-color: var(--tb-btn-bg) !important;
-  border: 1px solid var(--tb-btn-border) !important;
-  border-radius: var(--tb-radius-sm) !important;
-  color: var(--tb-btn-icon) !important;
-  cursor: pointer;
-
-  &:hover {
-    opacity: 1;
-    border-color: var(--tb-accent) !important;
-    background-color: var(--tb-surface) !important;
-  }
-
-  &:active {
-    background-color: var(--tb-accent) !important;
-    border-color: var(--tb-accent-active) !important;
-    color: #333333 !important;
-  }
-}
-
-.action-btn--active {
-  background-color: var(--tb-accent) !important;
-  border-color: var(--tb-accent-active) !important;
-  color: #333333 !important;
-  opacity: 1 !important;
-}
-
-.action-btn ::ng-deep svg {
-  width: 20px !important;
-  height: 20px !important;
-  fill: currentColor !important;
-  stroke: currentColor !important;
-}
+/* Сами .action-btn теперь стилизуются в глобальном styles.scss */
 
 /* --- РЕЖИМ ПРОСМОТРА КОДА --- */
 .code-container {
