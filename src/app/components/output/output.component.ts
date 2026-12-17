@@ -25,39 +25,9 @@ export class OutputComponent implements OnDestroy {
   editorView: EditorView | null = null;
 
   isFullscreen = false;
-  isPreviewOpen = false;
 
   get mode(): 'preview' | 'editor' {
     return this.isEditMode ? 'editor' : 'preview';
-  }
-
-  /**
-   * Документ для iframe: центрирование, ограничение ширины 600px,
-   * отступы и фон под тему. Внешние стили и картинки грузятся,
-   * т.к. sandbox убран.
-   */
-  get previewDoc(): string {
-    const isDark = document.body.classList.contains('dark-theme');
-    return `
-      <style>
-        html, body {
-          margin: 0;
-          padding: 0;
-          background: ${isDark ? '#0f1115' : '#f5f6f7'};
-        }
-        body {
-          display: flex;
-          justify-content: center;
-          padding: 24px 16px;
-          box-sizing: border-box;
-          min-height: 100vh;
-        }
-        img { max-width: 100%; height: auto; border: 0; }
-        a { color: ${isDark ? '#428bf9' : '#336fee'}; }
-        table.bodyTable { max-width: 600px; margin: 0 auto; }
-      </style>
-      ${this.formattedCode}
-    `;
   }
   
   prefix = `
@@ -384,19 +354,9 @@ export class OutputComponent implements OnDestroy {
     }
   }
 
-  togglePreview(): void {
-    this.isPreviewOpen = !this.isPreviewOpen;
-    if (!this.isFullscreen) {
-      document.body.style.overflow = this.isPreviewOpen ? 'hidden' : '';
-    }
-  }
-
   toggleFullscreen(): void {
     this.isFullscreen = !this.isFullscreen;
     document.body.style.overflow = this.isFullscreen ? 'hidden' : '';
-    if (this.isFullscreen && this.isPreviewOpen) {
-      this.isPreviewOpen = false;
-    }
   }
 
   copyCode(): void {
