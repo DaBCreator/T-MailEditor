@@ -62,8 +62,8 @@
       <div class="live-preview__label">Предпросмотр письма</div>
       <iframe
         class="live-preview__frame"
-        [srcdoc]="formattedCode"
-        sandbox="allow-same-origin"
+        [srcdoc]="previewDoc"
+        sandbox="allow-same-origin allow-scripts allow-popups"
         title="Предпросмотр письма"
       ></iframe>
     </div>
