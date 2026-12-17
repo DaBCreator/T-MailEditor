@@ -1,4 +1,4 @@
-import { Component, Input, SimpleChanges } from '@angular/core';
+import { Component, Input, SimpleChanges, OnDestroy } from '@angular/core';
 import { ClipboardModule } from '@angular/cdk/clipboard';
 import { TuiButtonModule } from '@taiga-ui/core';
 import { CommonModule } from '@angular/common';
@@ -16,13 +16,19 @@ import hljs from 'highlight.js';
   templateUrl: './output.component.html',
   styleUrl: './output.component.scss'
 })
-export class OutputComponent {
+export class OutputComponent implements OnDestroy {
   @Input() code = '';
-  
+
   formattedCode = '';
   highlightedCode: SafeHtml = '';
   isEditMode = false;
   editorView: EditorView | null = null;
+
+  isFullscreen = false;
+
+  get mode(): 'preview' | 'editor' {
+    return this.isEditMode ? 'editor' : 'preview';
+  }
   
   prefix = `
 <html>
@@ -348,6 +354,28 @@ export class OutputComponent {
     }
   }
 
+  setMode(newMode: 'preview' | 'editor'): void {
+    const wantEdit = newMode === 'editor';
+    if (wantEdit === this.isEditMode) return;
+    this.toggleEditMode();
+  }
+
+  toggleFullscreen(): void {
+    this.isFullscreen = !this.isFullscreen;
+    document.body.style.overflow = this.isFullscreen ? 'hidden' : '';
+  }
+
+  copyCode(): void {
+    navigator.clipboard.writeText(this.formattedCode).catch(console.error);
+  }
+
+  ngOnDestroy(): void {
+    document.body.style.overflow = '';
+    if (this.editorView) {
+      this.editorView.destroy();
+      this.editorView = null;
+    }
+  }
     openPreview() {
     const newWindow = window.open('', '_blank');
     if (newWindow) {
