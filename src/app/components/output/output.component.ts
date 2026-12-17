@@ -29,6 +29,21 @@ export class OutputComponent implements OnDestroy {
   get mode(): 'preview' | 'editor' {
     return this.isEditMode ? 'editor' : 'preview';
   }
+
+  /**
+   * Документ для iframe: добавляем базовые стили,
+   * чтобы письмо центрировалось и картинки не вылезали.
+   */
+  get previewDoc(): string {
+    return `
+      <style>
+        html, body { margin: 0; padding: 0; }
+        body { display: flex; justify-content: center; }
+        img { max-width: 100%; height: auto; }
+      </style>
+      ${this.formattedCode}
+    `;
+  }
   
   prefix = `
 <html>
@@ -313,7 +328,7 @@ export class OutputComponent implements OnDestroy {
       const beautify = await import('js-beautify');
       this.formattedCode = beautify.default.html(this.prefix + changes['code'].currentValue + this.suffix, {});
       this.updateHighlight();
-      
+
       if (this.editorView) {
         this.editorView.dispatch({
           changes: { from: 0, to: this.editorView.state.doc.length, insert: this.formattedCode }
@@ -354,12 +369,6 @@ export class OutputComponent implements OnDestroy {
     }
   }
 
-  setMode(newMode: 'preview' | 'editor'): void {
-    const wantEdit = newMode === 'editor';
-    if (wantEdit === this.isEditMode) return;
-    this.toggleEditMode();
-  }
-
   toggleFullscreen(): void {
     this.isFullscreen = !this.isFullscreen;
     document.body.style.overflow = this.isFullscreen ? 'hidden' : '';
@@ -374,13 +383,6 @@ export class OutputComponent implements OnDestroy {
     if (this.editorView) {
       this.editorView.destroy();
       this.editorView = null;
-    }
-  }
-    openPreview() {
-    const newWindow = window.open('', '_blank');
-    if (newWindow) {
-      newWindow.document.write(this.formattedCode);
-      newWindow.document.close();
     }
   }
 
