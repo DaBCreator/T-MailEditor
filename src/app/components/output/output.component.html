@@ -2,62 +2,67 @@
 
   <div class="workspace">
 
-    <!-- ВЕРХНЯЯ ГРУППА: Просмотр + Копировать -->
-    <div class="action-group action-group--top">
-      <button
-        class="action-btn"
-        type="button"
-        [class.action-btn--active]="mode === 'preview'"
-        (click)="setMode('preview')"
-        title="Просмотр"
-      >
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-          <path d="M12 5C7 5 2.73 8.11 1 12c1.73 3.89 6 7 11 7s9.27-3.11 11-7c-1.73-3.89-6-7-11-7zm0 12a5 5 0 110-10 5 5 0 010 10zm0-8a3 3 0 100 6 3 3 0 000-6z"/>
-        </svg>
-      </button>
+    <!-- СЛОЙ С КНОПКАМИ: не участвует в потоке -->
+    <div class="actions-layer">
 
-      <button
-        class="action-btn"
-        type="button"
-        (click)="copyCode()"
-        title="Копировать"
-      >
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-          <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
-        </svg>
-      </button>
+      <!-- ВЕРХНЯЯ ГРУППА: Просмотр + Копировать -->
+      <div class="action-group action-group--top">
+        <button
+          class="action-btn"
+          type="button"
+          [class.action-btn--active]="mode === 'preview'"
+          (click)="setMode('preview')"
+          title="Просмотр"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M12 5C7 5 2.73 8.11 1 12c1.73 3.89 6 7 11 7s9.27-3.11 11-7c-1.73-3.89-6-7-11-7zm0 12a5 5 0 110-10 5 5 0 010 10zm0-8a3 3 0 100 6 3 3 0 000-6z"/>
+          </svg>
+        </button>
+
+        <button
+          class="action-btn"
+          type="button"
+          (click)="copyCode()"
+          title="Копировать"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- НИЖНЯЯ ГРУППА: Редактировать + Развернуть -->
+      <div class="action-group action-group--bottom">
+        <button
+          class="action-btn"
+          type="button"
+          [class.action-btn--active]="mode === 'editor'"
+          (click)="setMode('editor')"
+          title="Редактировать"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+          </svg>
+        </button>
+
+        <button
+          class="action-btn"
+          type="button"
+          (click)="toggleFullscreen()"
+          [attr.title]="isFullscreen ? 'Свернуть' : 'Развернуть'"
+        >
+          <svg *ngIf="!isFullscreen" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+          </svg>
+          <svg *ngIf="isFullscreen" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/>
+          </svg>
+        </button>
+      </div>
+
     </div>
 
-    <!-- НИЖНЯЯ ГРУППА: Редактировать + Развернуть -->
-    <div class="action-group action-group--bottom">
-      <button
-        class="action-btn"
-        type="button"
-        [class.action-btn--active]="mode === 'editor'"
-        (click)="setMode('editor')"
-        title="Редактировать"
-      >
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-          <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
-        </svg>
-      </button>
-
-      <button
-        class="action-btn"
-        type="button"
-        (click)="toggleFullscreen()"
-        [attr.title]="isFullscreen ? 'Свернуть' : 'Развернуть'"
-      >
-        <svg *ngIf="!isFullscreen" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-          <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
-        </svg>
-        <svg *ngIf="isFullscreen" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-          <path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/>
-        </svg>
-      </button>
-    </div>
-
-    <!-- Поле -->
+    <!-- ПОЛЕ: единственный ребёнок в потоке -->
     <div class="code-container" *ngIf="mode === 'preview'">
       <div class="code-scroll-area">
         <pre [innerHTML]="highlightedCode"></pre>
