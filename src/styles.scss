@@ -249,23 +249,23 @@ body.dark-theme .app-logo {
 
 /* Тёмная тема */
 body.dark-theme .action-btn {
-  background-color: #243044 !important;
+  background-color: #1e2a45 !important;   /* тёмно-синий фон */
   border-color: transparent !important;
-  color: #8fb1ff !important;
+  color: #8fb1ff !important;              /* светло-синяя иконка */
 
   &:hover {
-    background-color: #2e3e57 !important;
-    color: #8fb1ff !important;
+    background-color: #2a3a5e !important; /* чуть светлее при наведении */
+    color: #b3c9ff !important;
   }
 
   &:active {
-    background-color: #5b6fd6 !important;
+    background-color: #5b6fd6 !important; /* насыщенный синий при нажатии */
     color: #ffffff !important;
   }
 }
 
 body.dark-theme .action-btn--active {
-  background-color: #5b6fd6 !important;
+  background-color: #5b6fd6 !important;   /* активный — насыщенный синий */
   border-color: #5b6fd6 !important;
   color: #ffffff !important;
 }
