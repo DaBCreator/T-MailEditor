@@ -1,128 +1,209 @@
-@import "@taiga-ui/core/styles/taiga-ui-local.scss";
-
-.tiles {
-  max-height: 70%;
-  overflow: auto;
-  gap: 1rem;
-  grid-auto-rows: minmax(100px, auto);
+/* --- ТЕМЫ --- */
+:host {
+  --tb-bg: #ffffff;
+  --tb-surface: #f7f7f7;
+  --tb-surface-alt: #fafafa;
+  --tb-border: #e2e8f0;
+  --tb-text: #333333;
+  --tb-text-muted: #7a7a7a;
+  --tb-accent: #ffdd2d;
+  --tb-accent-hover: #ffcd33;
+  --tb-accent-active: #fab619;
+  --tb-btn-bg: #ffffff;
+  --tb-btn-border: #e0e0e0;
+  --tb-btn-icon: #333333;
+  --tb-radius-sm: 6px;
+  --tb-font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --tb-font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
 }
 
-.tile:before {
-  content: "Drop here";
+:host-context(body.dark-theme) {
+  --tb-bg: #0f1115;
+  --tb-surface: #1c2128;
+  --tb-surface-alt: #0d1117;
+  --tb-border: #30363d;
+  --tb-text: #e6edf3;
+  --tb-text-muted: #8b949e;
+  --tb-btn-bg: #2d333b;
+  --tb-btn-border: #444c56;
+  --tb-btn-icon: #c9d1d9;
+}
+
+/* --- ОБЩИЕ СТИЛИ --- */
+.output-container {
   display: flex;
-  height: 100%;
-  justify-content: center;
-  align-items: center;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 24px;
+  /* Свободное место снизу, чтобы поле можно было проскроллить к центру */
+  padding-bottom: 50vh;
   box-sizing: border-box;
-  color: var(--tui-base-04);
-  border-radius: var(--tui-radius-l);
-  border: 2px dashed var(--tui-base-03);
+  color: var(--tb-text);
+  font-family: var(--tb-font-ui);
 }
 
-.content {
+.workspace {
   position: relative;
-  transition: box-shadow 0.3s;
-  height: 100%;
-  padding: 1rem;
-  background: var(--tui-base-01);
-  box-sizing: border-box;
-  border-radius: var(--tui-radius-l);
-  border: 1px solid var(--tui-base-03);
-  overflow: hidden;
-
-  tui-tile._dragged & {
-    box-shadow: var(--tui-shadow-hover);
-  }
-}
-
-.title {
-  margin: 0 0 1rem;
-}
-
-.handle {
-  transition: opacity 0.3s;
-  position: absolute;
-  right: 0.75rem;
-  top: 1rem;
-  background: var(--tui-base-01);
-  opacity: 0;
-  cursor: move;
-
-  tui-tiles:not(._dragged) tui-tile:hover &,
-  tui-tile._dragged & {
-    opacity: 0.7;
-  }
-}
-
-.delete {
-  top: 0;
-  right: 0;
-  position: absolute;
-}
-
-/* === СТИЛИ ДЛЯ ПАЛИТРЫ БЛОКОВ === */
-
-.groups-container {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  padding: 16px 0;
   width: 100%;
-}
-
-.block-group {
+  max-width: none;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 12px;
 }
 
-/* Кнопка-заголовок */
-.group-header-btn {
-  width: 100% !important;
-  border-radius: 12px !important;
-  padding: 0 !important; /* Убираем внутренние отступы Taiga UI, чтобы контролировать их сами */
-  ::ng-deep .t-content {
-    display: flex !important;
-    justify-content: space-between !important; /* Текст влево, иконка вправо */
-    align-items: center !important;
-    width: 100% !important;
-    padding: 12px 16px !important;
+/* --- СЛОЙ С КНОПКАМИ --- */
+.actions-layer {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  pointer-events: none;
+}
+
+.actions-layer .action-group {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.action-btn {
+  opacity: 0.8;
+  transition: opacity 0.2s, background-color 0.2s, border-color 0.2s;
+  width: 44px !important;
+  height: 44px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-color: var(--tb-btn-bg) !important;
+  border: 1px solid var(--tb-btn-border) !important;
+  border-radius: var(--tb-radius-sm) !important;
+  color: var(--tb-btn-icon) !important;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 1;
+    border-color: var(--tb-accent) !important;
+    background-color: var(--tb-surface) !important;
+  }
+
+  &:active {
+    background-color: var(--tb-accent) !important;
+    border-color: var(--tb-accent-active) !important;
+    color: #333333 !important;
   }
 }
 
-/* Текст группы */
-.group-title {
-  text-align: left;
-  font-weight: 500;
-  font-size: 16px;
+.action-btn--active {
+  background-color: var(--tb-accent) !important;
+  border-color: var(--tb-accent-active) !important;
+  color: #333333 !important;
+  opacity: 1 !important;
 }
 
-/* Иконка */
-.group-icon {
+.action-btn ::ng-deep svg {
   width: 20px !important;
   height: 20px !important;
-  transition: transform 0.3s ease;
-  
-  &.open {
-    transform: rotate(180deg) !important;
-  }
+  fill: currentColor !important;
+  stroke: currentColor !important;
 }
 
-/* Сетка кнопок */
-.group-content {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+/* --- РЕЖИМ ПРОСМОТРА КОДА --- */
+.code-container {
+  position: relative;
   width: 100%;
+  height: 600px;
+  resize: vertical;
+  border: 1px solid var(--tb-border);
+  border-radius: var(--tb-radius-sm);
+  background-color: var(--tb-surface-alt);
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
 }
 
-/* Кнопки внутри */
-.block-btn {
-  flex: 1 1 calc(33.333% - 12px);
-  min-width: 180px;
-  text-align: center;
-  white-space: normal;
-  height: auto;
-  min-height: 48px;
-  line-height: 1.2;
+.code-scroll-area {
+  flex: 1;
+  width: 100%;
+  overflow: auto;
+  position: relative;
+}
+
+.code-scroll-area pre {
+  margin: 0;
+  padding: 16px;
+  padding-top: 48px;
+  padding-right: 64px;
+  min-height: 100%;
+  white-space: pre-wrap;
+  word-break: break-all;
+  font-family: var(--tb-font-mono);
+  color: var(--tb-text);
+}
+
+/* --- РЕЖИМ РЕДАКТИРОВАНИЯ --- */
+.editor-mode {
+  width: 100%;
+  height: 600px;
+  resize: vertical;
+  overflow: auto;
+  border: 1px solid var(--tb-border);
+  border-radius: var(--tb-radius-sm);
+  background-color: var(--tb-surface-alt);
+}
+
+#cm-editor-container {
+  height: 100%;
+}
+
+:host ::ng-deep .cm-editor {
+  height: 100% !important;
+}
+
+:host ::ng-deep .cm-scroller {
+  overflow: auto !important;
+  font-family: var(--tb-font-mono) !important;
+}
+
+/* --- ПОЛНОЭКРАННЫЙ РЕЖИМ --- */
+.output-container.fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: var(--tb-bg);
+  padding: 16px;
+  padding-bottom: 16px;
+  margin-top: 0;
+  overflow: auto;
+}
+
+.output-container.fullscreen .workspace {
+  flex: 1;
+  max-width: none;
+  margin: 0;
+  min-height: 0;
+}
+
+.output-container.fullscreen .code-container,
+.output-container.fullscreen .editor-mode {
+  height: calc(100vh - 80px);
+  flex: 1;
+  min-height: 0;
+}
+
+/* --- МОБИЛКИ --- */
+@media (max-width: 600px) {
+  .actions-layer {
+    top: auto;
+    bottom: 12px;
+    right: 12px;
+  }
+  .actions-layer .action-group {
+    flex-direction: row;
+  }
 }
