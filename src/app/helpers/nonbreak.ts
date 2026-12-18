@@ -1,7 +1,5 @@
 const patterns: { pattern: RegExp, replaceWith: string }[] = [
-  // ─── Неразрывные дефисы ───
-  { pattern: /(?<!&#8209;)([ТT])-([А-ЯЁA-Z])/g, replaceWith: "$1&#8209;$2" },
-
+  
   // ─── Неразрывный дефис ───
   { pattern: /([0-9А-Яа-яЁёA-Za-z])-(?=[0-9А-Яа-яЁёA-Za-z])/g, replaceWith: "$1&#8209;" },
 
