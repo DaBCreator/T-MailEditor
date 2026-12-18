@@ -3,7 +3,7 @@ const patterns: { pattern: RegExp, replaceWith: string }[] = [
   { pattern: /(?<!&#8209;)([ТT])-([А-ЯЁA-Z])/g, replaceWith: "$1&#8209;$2" },
 
   // ─── Неразрывный дефис ───
-  { pattern: /([А-Яа-яЁёA-Za-z])-(?=[А-Яа-яЁёA-Za-z])/g, replaceWith: "$1&#8209;" },
+  { pattern: /([0-9А-Яа-яЁёA-Za-z])-(?=[0-9А-Яа-яЁёA-Za-z])/g, replaceWith: "$1&#8209;" },
 
   // ─── Пробелы перед знаками ───
   { pattern: /(?<!&nbsp;) —/g, replaceWith: "&nbsp;—" },
