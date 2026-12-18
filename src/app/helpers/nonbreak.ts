@@ -7,7 +7,7 @@ const patterns: { pattern: RegExp, replaceWith: string }[] = [
   { pattern: /-(то|либо|нибудь|таки|ка)(?=\s|\.|,|;|:|\?|!|$)/gi, replaceWith: "&#8209;$1" },
 
   // устойчивые составные (интернет-, бизнес-)
-  { pattern: /(интернет|бизнес|веб|медиа|пресс|арт|IT|HR|PR|SEO)-/g, replaceWith: "$1&#8209;" },
+  { pattern: /([А-Яа-яЁёA-Za-z])-(?=[А-Яа-яЁёA-Za-z])/g, replaceWith: "$1&#8209;" },
 
   // ─── Пробелы перед знаками ───
   { pattern: /(?<!&nbsp;) —/g, replaceWith: "&nbsp;—" },
