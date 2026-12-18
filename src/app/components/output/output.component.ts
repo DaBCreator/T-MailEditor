@@ -363,13 +363,20 @@ export class OutputComponent implements OnDestroy {
     navigator.clipboard.writeText(this.formattedCode).catch(console.error);
   }
 
-  openPreview(): void {
-    const newWindow = window.open('', '_blank');
-    if (newWindow) {
-      newWindow.document.write(this.formattedCode);
-      newWindow.document.close();
-    }
-  }
+openPreview(): void {
+  const blob = new Blob([this.formattedCode], { type: 'text/html' });
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement('a');
+  a.href = url;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
 
   ngOnDestroy(): void {
     document.body.style.overflow = '';
