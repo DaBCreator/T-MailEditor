@@ -26,6 +26,7 @@
             "baseHref": "/email-editor-2/",
             "assets": [
               "src/mailpencil.ico",
+              "src/t-business.ico",
               "src/assets",
               {
                 "glob": "**/*",
