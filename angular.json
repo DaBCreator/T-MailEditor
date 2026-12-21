@@ -23,7 +23,7 @@
             "polyfills": ["zone.js"],
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
-            "baseHref": "/email-editor-2/",
+            "baseHref": "/T-MailEditor/",
             "assets": [
               "src/mailpencil.ico",
               "src/t-business.ico",
